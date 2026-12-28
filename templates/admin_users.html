@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users | TravelMate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111111;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        header h1 {
+            color: #d4af37;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cccccc;
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #151515;
+            padding: 30px;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: #d4af37;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .user-count {
+            text-align: center;
+            background: #292929;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .user-count h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .user-count p {
+            color: #f5d76e;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px;
+            background: #222222;
+            color: white;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box input:focus {
+            border-color: #f5d76e;
+            box-shadow: 0 0 8px #d4af37;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border: 2px solid #d4af37;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+        }
+
+        th {
+            background: #d4af37;
+            color: #111111;
+            padding: 16px;
+            border: 1px solid #111111;
+        }
+
+        td {
+            padding: 15px;
+            border: 1px solid #555555;
+            color: #eeeeee;
+        }
+
+        tbody tr {
+            background: #1c1c1c;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #252525;
+        }
+
+        tbody tr:hover {
+            background: #333333;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #f5d76e;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 25px;
+            background: #d4af37;
+            color: #111111;
+            text-decoration: none;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #f5d76e;
+            border-color: #f5d76e;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-container {
+                width: 95%;
+                padding: 18px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>TRAVELMATE</h1>
+    <p>Registered Users Management</p>
+</header>
+
+<main class="dashboard-container">
+
+    <h2>👥 All Registered Users</h2>
+
+    <div class="user-count">
+        <h3>Total Registered Users</h3>
+        <p>{{ users|length }}</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="userSearch"
+            placeholder="🔍 Search by User ID, Name or Email..."
+        >
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody id="userTable">
+
+                {% for user in users %}
+
+                <tr class="user-row">
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="3" style="text-align:center;">
+                        No users registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <p class="no-results" id="noResults">
+        No matching users found.
+    </p>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<script>
+    const searchInput = document.getElementById("userSearch");
+    const userRows = document.querySelectorAll(".user-row");
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("keyup", function () {
+
+        const searchValue = this.value.toLowerCase();
+        let visibleCount = 0;
+
+        userRows.forEach(function (row) {
+
+            const rowText = row.textContent.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 && userRows.length > 0
+                ? "block"
+                : "none";
+
+    });
+</script>
+
+</body>
+</html>

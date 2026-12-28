@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMate | Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top, #3a2d12, transparent 45%),
+                linear-gradient(135deg, #080808, #191919, #080808);
+            color: white;
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 410px;
+            padding: 45px 35px;
+            background: rgba(29, 29, 29, 0.96);
+            border: 1px solid #d4af37;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.16);
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #e5c15b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #c5c5c5;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: #d4af37;
+            margin: 0 auto 25px;
+            border-radius: 5px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #e5c15b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #292929;
+            border: 1px solid #555;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #b89636, #f0d477);
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #f0d477, #d4af37);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-link:hover {
+            color: #ffe28a;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 35px 22px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1 class="logo">TRAVELMATE</h1>
+
+        <div class="gold-line"></div>
+
+        <p class="subtitle">Administrator Login</p>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <label for="email">Admin Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Admin Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
+            </div>
+
+            <button type="submit">LOGIN TO DASHBOARD</button>
+
+        </form>
+
+        <a class="home-link" href="{{ url_for('home') }}">
+            ← Back to Home
+        </a>
+
+        <div class="footer">
+            TRAVELMATE ADMIN PANEL
+        </div>
+
+    </div>
+
+</body>
+</html>

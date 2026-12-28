@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ destination.name }} | TravelMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(#0007, #000b),
+                url("{{ destination.image }}") center/cover;
+            display: flex;
+            align-items: center;
+            padding: 40px 8%;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #e5c15b;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .details {
+            padding: 55px 8%;
+        }
+
+        .details h2 {
+            color: #d4af37;
+            margin-top: 30px;
+        }
+
+        .details p, .details li {
+            color: #ddd;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .back-btn, .favourite-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #d4af37;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .favourite-btn {
+            background: #8b1e1e;
+            color: white;
+            margin-right: 12px;
+        }
+
+        .favourite-btn:hover {
+            background: #b52b2b;
+        }
+
+        .back-btn:hover {
+            background: #f2d675;
+        }
+
+        .message {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">TravelMate</div>
+
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('destinations') }}">Destinations</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>{{ destination.name }}</h1>
+        <p>{{ destination.description }}</p>
+    </div>
+</section>
+
+<section class="details">
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>About This Destination</h2>
+    <p>{{ destination.about }}</p>
+
+    <h2>Best Time to Visit</h2>
+    <p>{{ destination.best_time }}</p>
+
+    <h2>Popular Attractions</h2>
+    <ul>
+        {% for place in destination.attractions %}
+            <li>{{ place }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Travel Tips</h2>
+    <p>{{ destination.tips }}</p>
+
+    <!-- Add to Favourites -->
+    <a href="{{ url_for('add_favourite', slug=request.view_args['slug']) }}"
+       class="favourite-btn">
+        ♥ Add to Favourites
+    </a>
+
+    <a href="{{ url_for('destinations') }}" class="back-btn">
+        ← Back to Destinations
+    </a>
+
+</section>
+
+<footer>
+    © 2026 TravelMate | Explore the World
+</footer>
+
+</body>
+</html>

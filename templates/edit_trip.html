@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Trip | TravelMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            background: #171717;
+            padding: 30px;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #b89635;
+            border-radius: 5px;
+            background: #252525;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #d4af37;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: #d4af37;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Your Trip</h1>
+
+    <form method="POST"
+          action="{{ url_for('edit_trip', trip_id=trip['id']) }}">
+
+        <label>Destination</label>
+
+        <input type="text"
+               name="destination"
+               value="{{ trip['destination'] }}"
+               required>
+
+        <label>Start Date</label>
+
+        <input type="date"
+               name="start_date"
+               value="{{ trip['start_date'] }}"
+               required>
+
+        <label>End Date</label>
+
+        <input type="date"
+               name="end_date"
+               value="{{ trip['end_date'] }}"
+               required>
+
+        <label>Estimated Budget (₹)</label>
+
+        <input type="number"
+               name="budget"
+               min="0"
+               step="0.01"
+               value="{{ trip['budget'] if trip['budget'] is not none else '' }}">
+
+        <button type="submit">Update Trip</button>
+
+    </form>
+
+    <a href="{{ url_for('my_trips') }}">Back to My Trips</a>
+
+</div>
+
+</body>
+</html>

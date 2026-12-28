@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Destination | TravelMate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h2 {
+            color: #d4af37;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cccccc;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            padding: 35px;
+            background: #171717;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            background: #292929;
+            color: white;
+            border: 1px solid #666666;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 7px rgba(212, 175, 55, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .help-text {
+            display: block;
+            color: #999999;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .image-preview-container {
+            margin-top: 15px;
+        }
+
+        .image-preview-container p {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        #imagePreview {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #d4af37;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: #d4af37;
+            color: #111111;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #f5d76e;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #f5d76e;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>TRAVELMATE</h2>
+    <p>Admin Destination Management</p>
+</header>
+
+<div class="form-container">
+
+    <h1>✏️ Edit Destination</h1>
+
+    <p class="subtitle">
+        Update the destination information below.
+    </p>
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label for="name">Destination Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ destination.name }}"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="image">Destination Image URL</label>
+
+            <input
+                type="url"
+                id="image"
+                name="image"
+                value="{{ destination.image }}"
+                required
+            >
+
+            <div class="image-preview-container">
+
+                <p>Destination Image Preview</p>
+
+                <img
+                    id="imagePreview"
+                    src="{{ destination.image }}"
+                    alt="{{ destination.name }}"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="description">Short Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="3"
+                required
+            >{{ destination.description }}</textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="about">About Destination</label>
+
+            <textarea
+                id="about"
+                name="about"
+                rows="5"
+                required
+            >{{ destination.about }}</textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="best_time">Best Time to Visit</label>
+
+            <input
+                type="text"
+                id="best_time"
+                name="best_time"
+                value="{{ destination.best_time }}"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="attractions">Popular Attractions</label>
+
+            <textarea
+                id="attractions"
+                name="attractions"
+                rows="6"
+                required
+            >{% for attraction in destination.attractions %}{{ attraction }}{% if not loop.last %}{{ '\n' }}{% endif %}{% endfor %}</textarea>
+
+            <small class="help-text">
+                Enter each attraction on a separate line.
+            </small>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            ✓ Update Destination
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('admin_destinations') }}" class="back-link">
+        ← Back to Destinations
+    </a>
+
+</div>
+
+<script>
+    const imageInput = document.getElementById("image");
+    const imagePreview = document.getElementById("imagePreview");
+
+    imageInput.addEventListener("input", function () {
+
+        const imageUrl = this.value.trim();
+
+        if (imageUrl) {
+            imagePreview.src = imageUrl;
+        }
+
+    });
+</script>
+
+</body>
+</html>

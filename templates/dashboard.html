@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMate | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ccc;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #171717;
+            border: 1px solid #b89635;
+            padding: 30px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ffe08a;
+        }
+
+        .card h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #d4af37;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('logout') }}" class="btn logout">Logout</a>
+
+    <h1>Welcome, {{ name }}!</h1>
+
+    <p class="subtitle">Your personal TravelMate dashboard</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Explore Destinations</h2>
+            <p>Discover beautiful destinations around the world.</p>
+            <a href="{{ url_for('destinations') }}" class="btn">
+                Explore Now
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>My Trips</h2>
+            <p>Create and manage your travel plans.</p>
+            <a href="{{ url_for('my_trips') }}" class="btn">
+                View My Trips
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>My Favourites ♥</h2>
+            <p>Keep track of destinations you love.</p>
+            <a href="{{ url_for('my_favourites') }}" class="btn">
+                View My Favourites
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Travel Itinerary</h2>
+            <p>Plan your journey day by day and organize activities.</p>
+            <a href="{{ url_for('itinerary') }}" class="btn">
+                Plan Itinerary
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>TravelMate</h2>
+            <p>Plan your journeys and explore the world.</p>
+            <a href="{{ url_for('home') }}" class="btn">
+                Home
+            </a>
+        </div>
+        <div class="card">
+    <h2>Travel Budget</h2>
+    <p>Track your travel expenses and manage your trip budget.</p>
+
+    <a href="{{ url_for('budget') }}" class="btn">
+        Manage Budget
+    </a>
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,831 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b0b0b;
+    color: #ffffff;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #101010;
+}
+
+.logo {
+    font-size: 28px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d4af37;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #eeeeee;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+.nav-links .nav-btn {
+    background: #d4af37;
+    color: #111111;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.88),
+            rgba(0,0,0,0.35)
+        ),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #d4af37;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 68px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #d4af37;
+}
+
+.description {
+    color: #dddddd;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #d4af37;
+    color: #111111;
+    padding: 16px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #ffffff;
+    transform: translateY(-4px);
+}
+
+/* ABOUT SECTION */
+
+.about {
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about > p:last-child {
+    color: #bbbbbb;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #151515;
+    text-align: center;
+    padding: 25px;
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+
+/* DESTINATION PAGE */
+
+.destination-header {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.destination-header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.destination-header h1 span {
+    color: #d4af37;
+}
+
+.destination-header p:not(.tagline) {
+    color: #bbbbbb;
+}
+
+.destination-header input {
+    width: 90%;
+    max-width: 500px;
+    padding: 16px;
+    margin-top: 30px;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    background: #171717;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.destination-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 30px 8% 80px;
+}
+
+.destination-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    border-color: #d4af37;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.destination-info {
+    padding: 25px;
+}
+
+.destination-info h2 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.destination-info p {
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.destination-info a {
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .destination-container {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-header h1 {
+        font-size: 30px;
+    }
+}
+/* =================================
+   TRAVELMATE ADMIN PANEL
+================================= */
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #171717;
+    border: 1px solid #b89646;
+    border-radius: 15px;
+    color: #ffffff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-container h2 {
+    color: #d4af37;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.dashboard-container p {
+    color: #cccccc;
+    margin-bottom: 25px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.dashboard-card {
+    background: #222222;
+    border: 1px solid #8f7130;
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    border-color: #f0c75e;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+}
+
+.dashboard-card h3 {
+    color: #e4c46a;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.dashboard-container a {
+    display: inline-block;
+    background: #d4af37;
+    color: #171717;
+    padding: 11px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px 5px;
+    transition: 0.3s;
+}
+
+.dashboard-container a:hover {
+    background: #f1d47a;
+    transform: translateY(-2px);
+}
+
+/* ADMIN TABLES */
+
+.dashboard-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: #222222;
+    color: white;
+}
+
+.dashboard-container th,
+.dashboard-container td {
+    border: 1px solid #8f7130;
+    padding: 14px;
+    text-align: left;
+}
+
+.dashboard-container th {
+    background: #3a2d12;
+    color: #f0cf72;
+}
+
+.dashboard-container tr:hover {
+    background: #302817;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        width: 94%;
+        padding: 18px;
+        overflow-x: auto;
+    }
+
+    .dashboard-container table {
+        min-width: 600px;
+    }
+}
+
+/* Admin Dashboard Header */
+
+.admin-header {
+    width: 100%;
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #080808, #1c1c1c);
+    border-bottom: 2px solid #d4af37;
+    box-sizing: border-box;
+}
+
+.admin-header h1 {
+    color: #d4af37;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin: 0 0 10px;
+}
+
+.admin-header p {
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Admin Destination Forms */
+
+.dashboard-container form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #151515;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+}
+
+.dashboard-container form label {
+    display: block;
+    color: #d4af37;
+    font-weight: 600;
+    margin: 18px 0 8px;
+}
+
+.dashboard-container form input,
+.dashboard-container form textarea {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.dashboard-container form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.dashboard-container form input:focus,
+.dashboard-container form textarea:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.dashboard-container form button {
+    margin-top: 22px;
+    padding: 13px 25px;
+    background: #d4af37;
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dashboard-container form button:hover {
+    background: #f0d477;
+}
+
+/* Manage Destinations Cards */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.dashboard-card {
+    background: linear-gradient(145deg, #1c1c1c, #080808);
+    border: 1px solid #b89632;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+}
+
+.dashboard-card h3 {
+    color: #d4af37;
+    font-size: 22px;
+}
+
+.dashboard-card p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    margin: 10px 5px;
+    padding: 10px 18px;
+    background: #d4af37;
+    color: #111;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.dashboard-card a:hover {
+    background: #f0d477;
+}
+
+.dashboard-card form {
+    margin: 10px 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* Admin Page Headings */
+
+.dashboard-container > h2 {
+    color: #d4af37;
+    text-align: center;
+    font-size: 30px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.dashboard-container > p {
+    color: #cccccc;
+    text-align: center;
+    font-size: 16px;
+}
+
+.dashboard-container > a {
+    display: inline-block;
+    margin: 15px 5px;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-container > a:hover {
+    color: #ffffff;
+}
+
+/* Responsive Admin Dashboard */
+
+@media (max-width: 768px) {
+
+    .admin-header {
+        padding: 25px 15px;
+    }
+
+    .admin-header h1 {
+        font-size: 27px;
+        letter-spacing: 3px;
+    }
+
+    .admin-header p {
+        font-size: 14px;
+    }
+
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-container form {
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+}
+
+/* Admin Logout Button */
+
+.admin-logout {
+    display: inline-block;
+    margin: 35px auto;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, #d4af37, #f5d76e);
+    color: #111 !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    transition: 0.3s ease;
+}
+
+.admin-logout:hover {
+    background: transparent;
+    color: #d4af37 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.25);
+}
+
+/* Centre Admin Logout */
+
+.admin-logout {
+    display: table;
+    margin: 35px auto;
+    text-align: center;
+}
+
+/* Admin Back to Home Button */
+
+/* Back to Home Button */
+.admin-home {
+    display: inline-block;
+    margin: 20px auto 35px;
+    padding: 13px 30px;
+    background-color: #d4af37;
+    color: #111111 !important;
+    border: 2px solid #d4af37;
+    border-radius: 30px;
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    visibility: visible;
+    opacity: 1;
+}
+
+.admin-home:hover {
+    background-color: #f5d76e;
+    color: #111111 !important;
+    border-color: #f5d76e;
+}
+
+
+/* Admin Dashboard Footer */
+
+.admin-footer {
+    text-align: center;
+    padding: 22px 15px;
+    margin-top: 50px;
+    background: #080808;
+    border-top: 1px solid #d4af37;
+}
+
+.admin-footer p {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 7px 0;
+}
+
+/* Dashboard Card Button Styling */
+
+.dashboard-card a {
+    display: inline-block;
+    padding: 11px 22px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #d4af37, #f5d76e);
+    color: #111 !important;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card a:hover {
+    background: transparent;
+    color: #d4af37 !important;
+    border: 1px solid #d4af37;
+    transform: translateY(-3px);
+}
+
+/* Admin Dashboard Layout */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.dashboard-container > h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dashboard-grid {
+    max-width: 1000px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.dashboard-card {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.admin-home:focus {
+    outline: none;
+    box-shadow: none;
+}
+/* ADMIN DESTINATIONS PAGE */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.dashboard-container h1 {
+    text-align: center;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.dashboard-container > p {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.dashboard-container > a.btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 35px;
+    padding: 13px 25px;
+    background: #d4af37;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.dashboard-container .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.dashboard-container .dashboard-card {
+    background: #1c1c1c;
+    padding: 25px;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+.dashboard-card h2 {
+    color: #d4af37;
+}
+
+.dashboard-card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    color: #d4af37;
+    margin: 10px 10px 10px 0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-card button {
+    background: #8b2525;
+    color: white;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard-card button:hover {
+    background: #b83232;
+}
+.destination-admin-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+.destination-search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 25px;
+    padding: 14px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #1c1c1c;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.destination-search:focus {
+    outline: 2px solid #d4af37;
+}
+.no-destinations {
+    text-align: center;
+    padding: 40px;
+    color: #ccc;
+    background: #1c1c1c;
+    border: 1px dashed #d4af37;
+    border-radius: 12px;
+}
+
+.no-destinations h2 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}

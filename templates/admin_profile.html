@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelMate | Admin Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 550px;
+            background: #171717;
+            padding: 40px;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .brand {
+            text-align: center;
+            color: #d4af37;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            background: #292929;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .profile-info {
+            background: #222222;
+            border: 1px solid #444444;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .profile-info h3 {
+            color: #d4af37;
+            margin-bottom: 12px;
+        }
+
+        .profile-info p {
+            color: #cccccc;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            background: #292929;
+            border: 1px solid #555555;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 7px rgba(212, 175, 55, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #d4af37;
+            color: #111111;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f5d76e;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #f5d76e;
+        }
+
+        .flash-message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            background: #292929;
+            color: #f5d76e;
+            border: 1px solid #d4af37;
+        }
+
+        @media (max-width: 600px) {
+            .profile-container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="brand">
+            TRAVELMATE
+        </div>
+
+        <div class="profile-icon">
+            👤
+        </div>
+
+        <h1>Edit Admin Profile</h1>
+
+        <p class="subtitle">
+            Manage your administrator account information.
+        </p>
+
+        <div class="profile-info">
+
+            <h3>Administrator Information</h3>
+
+            <p><strong>Admin ID:</strong> {{ admin.id }}</p>
+
+            <p><strong>Current Name:</strong> {{ admin.name }}</p>
+
+            <p><strong>Current Email:</strong> {{ admin.email }}</p>
+
+            <p><strong>Role:</strong> Administrator</p>
+
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <p class="flash-message">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="name">Admin Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ admin.name }}"
+                placeholder="Enter admin name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ admin.email }}"
+                placeholder="Enter email address"
+                required
+            >
+
+            <button type="submit">
+                ✓ Update Profile
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

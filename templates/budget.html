@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Budget | TravelMate</title>
+
+    <style>
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #d4af37;
+        }
+
+        .box {
+            background: #171717;
+            border: 1px solid #b89635;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button, .btn {
+            background: #d4af37;
+            color: black;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .expense {
+            border-bottom: 1px solid #555;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Travel Budget Planner</h1>
+    <p>Manage your travel expenses easily.</p>
+
+    <div class="box">
+        <h2>Add Expense</h2>
+
+        <form method="POST">
+
+            <label>Select Trip</label>
+            <select name="trip_id" required>
+                <option value="">Choose Trip</option>
+                {% for trip in trips %}
+                <option value="{{ trip['id'] }}">
+                    {{ trip['destination'] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Expense Category</label>
+            <select name="category" required>
+                <option value="">Choose Category</option>
+                <option>Food</option>
+                <option>Hotel</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <input type="text" name="description"
+                   placeholder="Enter description">
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount"
+                   min="0.01" step="0.01" required>
+
+            <label>Date</label>
+            <input type="date" name="expense_date">
+
+            <button type="submit">Save Expense</button>
+
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Your Expenses</h2>
+        <div style="background:#292315; padding:20px; border-radius:10px; margin:20px 0;">
+    <h2>Total Expenses</h2>
+
+    <h1 style="color:#d4af37;">
+        ₹{{ "%.2f"|format(total_expenses) }}
+    </h1>
+
+    <p>Your total recorded travel expenses.</p>
+</div>
+        {% for expense in expenses %}
+        <div class="expense">
+    <h3>{{ expense['category'] }}</h3>
+
+    <p>{{ expense['description'] }}</p>
+
+    <p>Amount: ₹{{ expense['amount'] }}</p>
+
+    <p>Date: {{ expense['expense_date'] or 'Not specified' }}</p>
+
+    <form method="POST"
+          action="{{ url_for('delete_expense', expense_id=expense['id']) }}"
+          onsubmit="return confirm('Delete this expense?');">
+
+        <button type="submit"
+                style="background:#b22222; color:white;">
+            Delete Expense
+        </button>
+    </form>
+</div>
+        {% else %}
+        <p>No expenses added yet.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

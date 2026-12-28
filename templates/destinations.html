@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Destinations | TravelMate</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .destination-header {
+            text-align: center;
+            padding: 75px 20px 45px;
+        }
+
+        .destination-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .destination-header h1 span {
+            color: #d4af37;
+        }
+
+        .destination-header p:not(.tagline) {
+            color: #bbbbbb;
+        }
+
+        .destination-header input {
+            width: 90%;
+            max-width: 500px;
+            padding: 16px;
+            margin-top: 30px;
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            background: #171717;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .destination-count {
+            color: #d4af37;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .destination-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            padding: 30px 8% 80px;
+        }
+
+        .destination-card {
+            background: #171717;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 25px rgba(212,175,55,0.12);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .destination-info {
+            padding: 22px;
+        }
+
+        .destination-info h2 {
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .destination-info p {
+            color: #cccccc;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            min-height: 55px;
+        }
+
+        .destination-info a {
+            display: inline-block;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .destination-info a:hover {
+            color: white;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #d4af37;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 950px) {
+            .destination-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .destination-container {
+                grid-template-columns: 1fr;
+                padding: 20px 6% 50px;
+            }
+
+            .destination-header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <h2 class="logo">Travel<span>Mate.</span></h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/destinations">Destinations</a>
+        <a href="/login">Login</a>
+        <a href="/register" class="nav-btn">Get Started</a>
+    </div>
+
+</nav>
+
+
+<!-- HEADER -->
+
+<section class="destination-header">
+
+    <p class="tagline">EXPLORE THE WORLD</p>
+
+    <h1>Discover Your Next <span>Adventure</span></h1>
+
+    <p>
+        Find beautiful places, explore new cultures
+        and plan your dream vacation.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search destinations..."
+        onkeyup="searchPlaces()"
+    >
+
+    <p class="destination-count" id="count">
+        Showing 24 destinations
+    </p>
+
+</section>
+
+
+<!-- DESTINATIONS -->
+
+<section class="destination-container">
+
+    <!-- 1 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Switzerland">
+        <div class="destination-info">
+            <h2>Switzerland</h2>
+            <p>Explore beautiful mountains, lakes and peaceful villages.</p>
+            <a href="/destination/switzerland">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 2 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4" alt="Bali">
+        <div class="destination-info">
+            <h2>Bali</h2>
+            <p>Experience tropical beaches and amazing landscapes.</p>
+            <a href="/destination/bali">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 3 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" alt="Paris">
+        <div class="destination-info">
+            <h2>Paris</h2>
+            <p>Discover romantic streets and iconic architecture.</p>
+            <a href="/destination/paris">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 4 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206" alt="Maldives">
+        <div class="destination-info">
+            <h2>Maldives</h2>
+            <p>Enjoy crystal-clear waters and beautiful island views.</p>
+            <a href="/destination/maldives">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 5 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963" alt="Italy">
+        <div class="destination-info">
+            <h2>Italy</h2>
+            <p>Discover colorful coastal villages and historic cities.</p>
+            <a href="/destination/italy">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 6 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e" alt="Japan">
+        <div class="destination-info">
+            <h2>Japan</h2>
+            <p>Experience beautiful temples, modern cities and cherry blossoms.</p>
+            <a href="/destination/japan">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 7 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="Dubai">
+        <div class="destination-info">
+            <h2>Dubai</h2>
+            <p>Explore luxury attractions and spectacular skyscrapers.</p>
+            <a href="/destination/dubai">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 8 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0" alt="Thailand">
+        <div class="destination-info">
+            <h2>Thailand</h2>
+            <p>Enjoy tropical islands, vibrant markets and culture.</p>
+            <a href="/destination/thailand">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 9 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Norway">
+        <div class="destination-info">
+            <h2>Norway</h2>
+            <p>Discover dramatic fjords, mountains and spectacular scenery.</p>
+            <a href="/destination/norway">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 10 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be" alt="London">
+        <div class="destination-info">
+            <h2>London</h2>
+            <p>Explore historic landmarks, museums and lively streets.</p>
+            <a href="/destination/london">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 11 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9" alt="Venice">
+        <div class="destination-info">
+            <h2>Venice</h2>
+            <p>Experience charming canals, bridges and architecture.</p>
+            <a href="/destination/venice">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 12 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="New Zealand">
+        <div class="destination-info">
+            <h2>New Zealand</h2>
+            <p>Discover peaceful lakes, green valleys and mountains.</p>
+            <a href="/destination/new-zealand">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 13 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada" alt="Agra">
+        <div class="destination-info">
+            <h2>Agra, India</h2>
+            <p>Discover the magnificent Taj Mahal and India's heritage.</p>
+            <a href="/destination/agra">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 14 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523" alt="Jaipur">
+        <div class="destination-info">
+            <h2>Jaipur, India</h2>
+            <p>Explore royal palaces, colorful markets and historic forts.</p>
+            <a href="/destination/jaipur">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 15 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc" alt="Goa">
+        <div class="destination-info">
+            <h2>Goa, India</h2>
+            <p>Enjoy beautiful beaches and coastal views.</p>
+            <a href="/destination/goa">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 16 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23" alt="Manali">
+        <div class="destination-info">
+            <h2>Manali, India</h2>
+            <p>Experience snowy mountains and scenic landscapes.</p>
+            <a href="/destination/manali">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 17 -->
+
+    <div class="destination-card">
+    <img src="https://images.unsplash.com/photo-1572002265188-173c1a2f6699?auto=format&fit=crop&w=1000&q=80"
+         alt="Kerala Backwaters">
+
+    <div class="destination-info">
+        <h2>Kerala, India</h2>
+        <p>Explore peaceful backwaters and beautiful greenery.</p>
+        <a href="/destination/kerala">Explore More →</a>
+    </div>
+</div>
+
+    <!-- 18 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9" alt="Sydney">
+        <div class="destination-info">
+            <h2>Sydney, Australia</h2>
+            <p>Discover iconic landmarks, beaches and city life.</p>
+            <a href="/destination/sydney">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 19 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f" alt="New York">
+        <div class="destination-info">
+            <h2>New York, USA</h2>
+            <p>Experience famous landmarks and spectacular skyscrapers.</p>
+            <a href="/destination/new-york">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 20 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad" alt="Amsterdam">
+        <div class="destination-info">
+            <h2>Amsterdam</h2>
+            <p>Enjoy scenic canals and historic streets.</p>
+            <a href="/destination/amsterdam">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 21 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57" alt="Santorini">
+        <div class="destination-info">
+            <h2>Santorini, Greece</h2>
+            <p>Discover white buildings and stunning sea views.</p>
+            <a href="/destination/santorini">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 22 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390" alt="Chicago">
+        <div class="destination-info">
+            <h2>Chicago, USA</h2>
+            <p>Explore beautiful architecture and lakefront views.</p>
+            <a href="/destination/chicago">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 23 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8" alt="Fiji">
+        <div class="destination-info">
+            <h2>Fiji</h2>
+            <p>Experience tropical islands and turquoise waters.</p>
+            <a href="/destination/fiji">Explore More →</a>
+        </div>
+    </div>
+
+    <!-- 24 -->
+
+    <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077" alt="Barcelona">
+        <div class="destination-info">
+            <h2>Barcelona, Spain</h2>
+            <p>Discover artistic architecture and Mediterranean charm.</p>
+            <a href="/destination/barcelona">Explore More →</a>
+        </div>
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h2>No destinations found!</h2>
+        <p>Try searching for another destination.</p>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 TravelMate. Explore the world your way.</p>
+</footer>
+
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+function searchPlaces() {
+
+    let input = document.getElementById("search")
+        .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".destination-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+
+        let name = card.querySelector("h2")
+            .textContent.toLowerCase();
+
+        if (name.includes(input)) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("count").textContent =
+        "Showing " + visibleCount + " destinations";
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
